@@ -1,0 +1,8 @@
+# Keep LF in the repo so the macOS/Linux launcher and JS sources stay portable;
+# Windows batch files keep CRLF so cmd.exe parses them correctly.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.png binary
+*.jpg binary
+*.zip binary

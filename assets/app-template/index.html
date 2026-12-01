@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07111f" />
+    <meta name="description" content="在本地用手势控制一棵 3D 粒子圣诞树。" />
+    <title>Gesture Christmas Tree · 手势圣诞树</title>
+  </head>
+  <body>
+    <div id="app">
+      <main class="experience">
+        <div id="scene" class="scene" aria-label="3D 粒子圣诞树场景"></div>
+        <div class="vignette"></div>
+
+        <header class="topbar">
+          <div class="brand">
+            <div class="brand-mark">✦</div>
+            <div>
+              <div class="eyebrow">A LITTLE HOLIDAY MAGIC</div>
+              <h1>Gesture <span>Christmas</span></h1>
+            </div>
+          </div>
+          <div class="top-actions">
+            <div class="live-pill"><span class="live-dot"></span><span id="app-status">本地运行 · 等待手势</span></div>
+            <button id="sound-toggle" class="icon-button" title="切换环境音" aria-label="切换环境音">♫</button>
+          </div>
+        </header>
+
+        <section class="intro" aria-label="应用介绍">
+          <div class="intro-kicker">YOUR HANDS, YOUR CHRISTMAS</div>
+          <h2>让圣诞树<br /><em>听懂你的手势。</em></h2>
+          <p>挥挥手，让光点汇聚、绽放。上传几张照片，把今年的回忆挂上树梢。</p>
+          <div class="intro-actions">
+            <button id="camera-start" class="primary-button"><span>✋</span> 开启摄像头</button>
+            <button id="upload-trigger" class="secondary-button"><span>＋</span> 添加照片</button>
+            <input id="photo-input" type="file" accept="image/*" multiple hidden />
+          </div>
+          <div class="privacy-note"><span>◉</span> 摄像头与照片仅在本机浏览器中处理</div>
+        </section>
+
+        <section class="gesture-panel" aria-label="手势说明">
+          <div class="panel-heading"><span>GESTURE GUIDE</span><span class="panel-hint">把手放在摄像头前试试看</span></div>
+          <div class="gesture-list">
+            <div class="gesture-item" data-gesture="fist"><span class="gesture-emoji">✊</span><span class="gesture-copy"><b>握拳</b><small>粒子汇聚成树</small></span><i class="gesture-state"></i></div>
+            <div class="gesture-item" data-gesture="open"><span class="gesture-emoji">🖐️</span><span class="gesture-copy"><b>张开手掌</b><small>炸开漫天星云</small></span><i class="gesture-state"></i></div>
+            <div class="gesture-item" data-gesture="pinch"><span class="gesture-emoji">🤏</span><span class="gesture-copy"><b>拇指食指捏合</b><small>聚焦一张照片</small></span><i class="gesture-state"></i></div>
+            <div class="gesture-item" data-gesture="move"><span class="gesture-emoji">👋</span><span class="gesture-copy"><b>移动手掌</b><small>旋转 3D 场景</small></span><i class="gesture-state"></i></div>
+          </div>
+        </section>
+
+        <aside class="camera-card" aria-label="摄像头预览">
+          <div class="camera-head"><span><i class="camera-dot"></i> HAND TRACKING</span><span id="camera-state">未连接</span></div>
+          <div class="camera-view">
+            <video id="webcam" autoplay playsinline muted></video>
+            <div id="camera-placeholder" class="camera-placeholder"><span>◎</span><small>开启摄像头后<br />在这里查看手部追踪</small></div>
+            <div class="scan-line"></div>
+          </div>
+          <div class="camera-foot"><span id="gesture-readout">等待手势输入</span><span id="hand-dot" class="hand-dot"></span></div>
+        </aside>
+
+        <div class="scene-controls">
+          <button id="tree-mode" class="mode-button active"><span>✦</span> 圣诞树</button>
+          <button id="scatter-mode" class="mode-button"><span>✧</span> 星云</button>
+          <button id="reset-view" class="mode-button"><span>↺</span> 重置视角</button>
+        </div>
+
+        <section class="creator-panel" aria-label="创作工具">
+          <label class="theme-control" for="theme-select"><span>✧ 主题</span>
+            <select id="theme-select">
+              <option value="classic">经典金色</option>
+              <option value="evergreen">圣诞绿</option>
+              <option value="ice">冰雪蓝</option>
+              <option value="cyber">赛博朋克</option>
+            </select>
+          </label>
+          <button id="story-toggle" class="tool-button">▧ 照片故事</button>
+          <button id="record-toggle" class="tool-button">● 录制视频</button>
+          <button id="gif-export" class="tool-button">✦ 导出 GIF</button>
+        </section>
+
+        <section id="story-panel" class="story-panel" aria-label="照片故事设置" hidden>
+          <div class="story-panel-head"><div><b>照片故事</b><small id="story-summary">添加照片，编排你的回忆</small></div><button id="story-close" class="panel-close" aria-label="关闭">×</button></div>
+          <div class="story-panel-actions">
+            <label>排序方式
+              <select id="story-sort">
+                <option value="custom">自定义顺序</option>
+                <option value="oldest">按文件时间：从早到晚</option>
+                <option value="newest">按文件时间：从近到远</option>
+                <option value="name">按文件名</option>
+              </select>
+            </label>
+            <button id="story-play" class="tool-button accent">▶ 播放故事</button>
+          </div>
+          <div id="story-list" class="story-list"><p class="empty-story">还没有照片，先点击「添加照片」吧。</p></div>
+          <p class="story-tip">可以编辑每张照片的说明，并用 ↑ ↓ 调整播放顺序。</p>
+        </section>
+
+        <div id="record-status" class="record-status" hidden>● 正在录制 <span id="record-timer">00:00</span></div>
+        <div class="photo-counter"><span class="photo-icon">▧</span><span id="photo-count">0 张照片</span><span class="counter-divider"></span><span id="focus-label">等待你的回忆</span></div>
+
+        <footer class="footer-note"><span>MADE FOR A LITTLE WONDER</span><span>Move your hand · Make a little magic</span></footer>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "name": "christmas-gesture-tree",
+  "private": true,
+  "description": "Local gesture-controlled 3D Christmas tree with themes, photo stories, and media export",
+  "version": "2.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "check": "node scripts/check-assets.mjs && tsc --noEmit && vite build",
+    "setup": "node scripts/setup-assets.mjs",
+    "start:local": "vite --host 127.0.0.1 --open"
+  },
+  "dependencies": {
+    "@mediapipe/tasks-vision": "0.10.14",
+    "gifenc": "1.0.3",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.170.0",
+    "typescript": "5.7.2",
+    "vite": "6.0.5"
+  }
+}

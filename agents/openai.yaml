@@ -1,0 +1,4 @@
+interface:
+  display_name: "Christmas Gesture Tree"
+  short_description: "创建本地手势控制的 3D 粒子圣诞树"
+  default_prompt: "帮我在当前工作目录创建并启动本地手势圣诞树，支持握拳聚合、张手爆炸、捏合聚焦照片、上传照片、四套主题、照片故事，以及本地 MP4/WebM 和 GIF 导出。"
